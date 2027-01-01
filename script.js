@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-	const WEATHER_PROXY_URL = 'https://weather-proxy.YOUR_SUBDOMAIN.workers.dev';
+	const WEATHER_PROXY_URL = 'https://weather-proxy.upsetabsent.workers.dev';
 
     // Elements we're going to work with
 	const searchInput = document.querySelector('#search-input');
