@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		const options = {
 			method: 'GET',
 			headers: {
-				'key': '64dca0d6115d4d11957180504231002'
+				'key': '342724fd096344f8b46121459270101'
 			}
 		};
 
