@@ -41,6 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
 						case "Sunny":
 							temperatureIcon.src = './svg/day.svg';
 							break;
+						case "Patchy rain nearby":
+							temperatureIcon.src = './svg/rainy-2.svg';
+							break;
 						case "Partly cloudy":
 							temperatureIcon.src = './svg/cloudy-day-1.svg';
 							break;
@@ -178,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
 							temperatureIcon.src = './svg/thunder.svg';
 							break;
 						default:
-							temperatureIcon.src = './svg/sun.svg';
+							temperatureIcon.src = './svg/cloudy.svg';
 							break;
 					}
 				} else {
@@ -186,6 +189,9 @@ document.addEventListener('DOMContentLoaded', () => {
 					switch (data.current.condition.text) {
 						case "Clear":
 							temperatureIcon.src = './svg/night.svg';
+							break;
+						case "Patchy rain nearby":
+							temperatureIcon.src = './svg/rainy-2.svg';
 							break;
 						case "Partly cloudy":
 							temperatureIcon.src = './svg/cloudy-night-1.svg';
@@ -324,13 +330,13 @@ document.addEventListener('DOMContentLoaded', () => {
 							temperatureIcon.src = './svg/thunder.svg';
 							break;
 						default:
-							temperatureIcon.src = './svg/sun.svg';
+							temperatureIcon.src = './svg/cloudy.svg';
 							break;
 					}
 				}
 			} else {
 				alert(`Error #${data.error.code}. ${data.error.message}`);
-			}
+				}
 		})
 		.catch(error => console.log(error));
 
