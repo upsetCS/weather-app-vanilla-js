@@ -30,3 +30,16 @@ You MAYBE should have a problem with `Search` button. Don't worry. Just hit it m
 1. Enter the city you want in the search bar
 2. Click `Search` button
 3. Done!
+
+### Keep the WeatherAPI key private on GitHub Pages
+
+GitHub Pages is static hosting, so a key in `script.js` cannot be secret. This project uses `weather-proxy.js` as a Cloudflare Worker so the key stays server-side.
+
+1. Rotate the WeatherAPI key that was previously committed to `script.js`; treat that old key as compromised.
+2. In Cloudflare, create a Worker named `weather-proxy` and deploy the contents of `weather-proxy.js`.
+3. In the Worker settings, add the secret `WEATHER_API_KEY` with your newly rotated WeatherAPI key.
+4. Add the plain-text variable `ALLOWED_ORIGIN` with your GitHub Pages origin, such as `https://YOUR_USERNAME.github.io` (no repository path or trailing slash).
+5. Copy the deployed Worker URL and replace `https://weather-proxy.YOUR_SUBDOMAIN.workers.dev` in `script.js` with that URL.
+6. Push the updated `script.js` and `weather-proxy.js` to the branch used by GitHub Pages.
+
+The Worker only accepts browser requests from the configured origin. The Worker URL is public by design; the WeatherAPI key is not sent to the browser.

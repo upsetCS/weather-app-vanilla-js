@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+	const WEATHER_PROXY_URL = 'https://weather-proxy.YOUR_SUBDOMAIN.workers.dev';
+
     // Elements we're going to work with
 	const searchInput = document.querySelector('#search-input');
 	const locationLabel = document.querySelector('#location-label');
@@ -9,14 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	const body = document.querySelector('body');
 
 	document.querySelector('#search-form').onsubmit = () => {
-		const options = {
-			method: 'GET',
-			headers: {
-				'key': '342724fd096344f8b46121459270101'
-			}
-		};
-
-		fetch(`https://api.weatherapi.com/v1/current.json?q=${encodeURIComponent(searchInput.value.trim())}`, options)
+		fetch(`${WEATHER_PROXY_URL}?q=${encodeURIComponent(searchInput.value.trim())}`)
 		.then(response => response.json())
 		.then(data => {
 			if (!data.error) {
