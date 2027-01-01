@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			}
 		};
 
-		fetch(`http://api.weatherapi.com/v1/current.json?q=${searchInput.value}`, options)
+		fetch(`https://api.weatherapi.com/v1/current.json?q=${encodeURIComponent(searchInput.value.trim())}`, options)
 		.then(response => response.json())
 		.then(data => {
 			if (!data.error) {
